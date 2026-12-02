@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cidadão Digital — Programa Municipal de Educação e Segurança Digital</title>
+<meta name="description" content="Iniciativa municipal gratuita de inclusão, cidadania e proteção digital para famílias, escolas, idosos e toda a comunidade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#174C45;
+  --deep-dark:#0e312c;
+  --green:#268C72;
+  --mint:#79BFA5;
+  --gold:#E8B85D;
+  --bg:#F6F4EF;
+  --bg-alt:#EDE9DF;
+  --ink:#174C45;
+  --ink-soft:#355e58;
+  --card:#FFFFFF;
+  --border:#d8d2c3;
+  --fs:100%;
+  --radius:16px;
+}
+body.hc{
+  --deep:#000000;
+  --deep-dark:#000000;
+  --green:#005a46;
+  --mint:#ffffff;
+  --gold:#FFD84D;
+  --bg:#ffffff;
+  --bg-alt:#f0f0f0;
+  --ink:#000000;
+  --ink-soft:#000000;
+  --card:#ffffff;
+  --border:#000000;
+}
+body.hc .hero,body.hc .radar,body.hc footer,body.hc .a11y{background:#000000 !important;color:#ffffff !important}
+*{box-sizing:border-box}
+html{font-size:var(--fs);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;line-height:1.65;font-size:1.05rem}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.2;margin:0 0 .6em}
+h1{font-size:clamp(2.1rem,4.6vw,3.3rem);font-weight:800;letter-spacing:-0.02em}
+h2{font-size:clamp(1.6rem,3.2vw,2.25rem);font-weight:800;letter-spacing:-0.015em}
+h3{font-size:1.25rem;font-weight:700}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+section{padding:80px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 .85rem "Plus Jakarta Sans",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--green);background:rgba(121,191,165,.22);padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.hero .eyebrow{background:rgba(232,184,93,.18);color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:14px 24px;font:700 1rem "Plus Jakarta Sans",sans-serif;cursor:pointer;text-decoration:none;min-height:48px;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(23,76,69,.15)}
+.btn-g{background:var(--green);color:#fff}
+.btn-g:hover{background:#1f7760}
+.btn-d{background:var(--gold);color:var(--deep)}
+.btn-d:hover{background:#dfab49}
+.btn-deep{background:var(--deep);color:#fff}
+.btn-o{background:transparent;border:2px solid currentColor;color:inherit}
+body.hc .btn-g{background:#005a46}
+
+/* Barra de acessibilidade */
+.a11y{background:var(--deep-dark);color:#F6F4EF;font-size:.88rem;border-bottom:1px solid rgba(121,191,165,.2)}
+.a11y .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-top:8px;padding-bottom:8px}
+.a11y button,.a11y a{background:rgba(255,255,255,.06);border:1px solid rgba(121,191,165,.5);color:inherit;border-radius:6px;padding:4px 10px;font:inherit;cursor:pointer;text-decoration:none}
+.a11y button:hover,.a11y a:hover{background:rgba(121,191,165,.2)}
+.a11y button[aria-pressed=true]{background:var(--gold);color:#174C45;border-color:var(--gold);font-weight:700}
+.a11y .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+
+/* Navegação institucional */
+header.nav{position:sticky;top:0;z-index:25;background:rgba(246,244,239,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:74px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-text{display:flex;flex-direction:column}
+.logo-title{font:800 1.2rem/1.1 "Plus Jakarta Sans",sans-serif;color:var(--deep)}
+.logo-sub{font-size:.75rem;font-weight:700;color:var(--green);letter-spacing:.03em;text-transform:uppercase}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;align-items:center}
+nav a{display:block;padding:10px 12px;text-decoration:none;font-weight:700;font-size:.95rem;border-radius:8px}
+nav a:hover{background:rgba(121,191,165,.28)}
+#menuBtn{display:none}
+
+/* Hero com foto comunitária realista */
+.hero{background:linear-gradient(135deg,var(--deep) 0%,#123d37 100%);color:var(--bg);padding:68px 0 80px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero p.lead{font-size:1.18rem;color:#e3ece8;max-width:36em;margin-bottom:28px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.hero-trust{display:flex;flex-wrap:wrap;gap:20px;margin-top:32px;padding-top:24px;border-top:1px solid rgba(121,191,165,.25);font-size:.92rem;color:#cde0d9}
+.hero-trust span{display:flex;align-items:center;gap:8px}
+.hero-media{position:relative}
+.hero-photo-frame{border-radius:20px;overflow:hidden;box-shadow:0 24px 48px rgba(0,0,0,.35);border:4px solid rgba(121,191,165,.35);background:#0f332e}
+.hero-photo-frame img{width:100%;height:420px;object-fit:cover;object-position:center}
+.hero-badge{position:absolute;bottom:-18px;left:-18px;background:var(--card);color:var(--deep);padding:16px 20px;border-radius:14px;box-shadow:0 12px 28px rgba(0,0,0,.22);border-left:6px solid var(--gold);max-width:290px}
+.hero-badge strong{display:block;font:800 .95rem "Plus Jakarta Sans",sans-serif;margin-bottom:2px}
+.hero-badge span{font-size:.86rem;color:var(--ink-soft);line-height:1.35;display:block}
+
+/* Perfis com fotografia humanizada */
+.tabs{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;margin:24px 0}
+.tabs button{flex:0 0 auto;border:2px solid var(--mint);background:var(--card);color:var(--ink);border-radius:999px;padding:12px 22px;font:700 .98rem "Plus Jakarta Sans",sans-serif;cursor:pointer;min-height:48px;transition:all .15s ease}
+.tabs button:hover{border-color:var(--green);background:rgba(121,191,165,.15)}
+.tabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(23,76,69,.07);display:grid;grid-template-columns:1.15fr .85fr;animation:fade .35s ease}
+.pcard-body{padding:36px}
+.pcard-tag{display:inline-block;font-size:.82rem;font-weight:700;color:var(--green);background:rgba(121,191,165,.2);padding:4px 12px;border-radius:6px;margin-bottom:12px}
+.pcard ul{padding-left:1.25em;margin:16px 0 26px}
+.pcard li{margin-bottom:.65em}
+.pcard .row{display:flex;flex-wrap:wrap;gap:12px}
+.pcard-media{position:relative;min-height:300px;background:var(--deep)}
+.pcard-media img{width:100%;height:100%;object-fit:cover}
+.pcard-caption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(14,49,44,.92));color:#F6F4EF;padding:24px 20px 16px;font-size:.88rem}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* 4 Ações com fotos reais de oficinas */
+.sec-alt{background:var(--bg-alt)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:32px}
+.act{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--border);box-shadow:0 8px 24px rgba(23,76,69,.06);display:flex;flex-direction:column}
+.act-img{position:relative;height:210px;overflow:hidden}
+.act-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.act:hover .act-img img{transform:scale(1.04)}
+.act-pill{position:absolute;top:14px;left:14px;background:var(--deep);color:#F6F4EF;font:700 .8rem "Plus Jakarta Sans",sans-serif;padding:6px 12px;border-radius:8px}
+.act.gold .act-pill{background:var(--gold);color:var(--deep)}
+.act-body{padding:26px;flex:1;display:flex;flex-direction:column}
+.act-meta{font-size:.86rem;color:var(--green);font-weight:700;margin-bottom:8px}
+.act-body p{margin:0 0 18px;color:var(--ink-soft);flex:1}
+.act-body a{font-weight:700;color:var(--green);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.act-body a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Radar Interativo */
+.radar{background:var(--deep);color:var(--bg)}
+.rgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start;margin-top:32px}
+.phone{background:#111b19;border:8px solid #091f1c;border-radius:36px;padding:18px 16px 26px;max-width:360px;margin:0 auto;width:100%;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.phone-bar{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:#9ab5ad;padding:0 6px 12px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:14px}
+.sms{background:#f1f4f3;color:#1b2624;border-radius:18px 18px 18px 4px;padding:16px;font-size:1rem;line-height:1.55;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.sms small{display:block;color:#556964;font-weight:700;font-size:.78rem;margin-bottom:8px}
+.clue{background:rgba(232,184,93,.22);border:0;border-bottom:2px dashed #b5651d;color:inherit;font:inherit;font-weight:700;padding:1px 4px;border-radius:4px;cursor:pointer;transition:background .15s}
+.clue:hover,.clue.on{background:var(--gold);color:#174C45;border-bottom-color:transparent}
+.explain{margin-top:16px;min-height:5.5em;background:rgba(232,184,93,.15);border-left:4px solid var(--gold);padding:12px 14px;border-radius:8px;font-size:.95rem;color:#F6F4EF}
+.opts{display:grid;gap:12px;margin:18px 0}
+.opts button{text-align:left;background:rgba(246,244,239,.07);color:inherit;border:2px solid rgba(121,191,165,.5);border-radius:12px;padding:16px 18px;font:inherit;cursor:pointer;min-height:54px;transition:all .15s}
+.opts button:hover{background:rgba(121,191,165,.2);border-color:var(--mint)}
+.opts button.ok{background:var(--mint);color:#174C45;border-color:var(--mint);font-weight:700}
+.opts button.no{background:var(--gold);color:#174C45;border-color:var(--gold);font-weight:700}
+#fb{background:rgba(121,191,165,.16);border:1px solid rgba(121,191,165,.35);border-radius:12px;padding:16px 18px;min-height:3.8em}
+
+/* Agenda & Locais nos Bairros (Novo bloco realista) */
+.agenda-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:32px}
+.ev-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+.ev-date{display:inline-flex;align-items:center;gap:8px;font:700 .88rem "Plus Jakarta Sans",sans-serif;color:var(--deep);background:var(--gold);padding:5px 12px;border-radius:6px;margin-bottom:14px;width:fit-content}
+.ev-loc{font-size:.92rem;color:var(--ink-soft);margin:8px 0 18px}
+.ev-tag{font-size:.82rem;font-weight:700;color:var(--green)}
+
+/* Depoimentos reais da comunidade */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.qcard p{font-style:italic;margin:0 0 20px;color:var(--ink)}
+.qauthor{display:flex;align-items:center;gap:12px}
+.qauthor img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--mint)}
+.qauthor strong{display:block;font-size:.95rem}
+.qauthor span{font-size:.84rem;color:var(--ink-soft)}
+
+/* Impacto */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:32px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px 18px;text-align:center}
+.stat b{display:block;font:800 clamp(2rem,4vw,2.8rem) "Plus Jakarta Sans",sans-serif;color:var(--green);margin-bottom:4px}
+.stat:last-child b{color:var(--deep)}
+.stat span{font-size:.95rem;color:var(--ink-soft);font-weight:700}
+
+/* Parceiros e Formulário de Adesão Realista */
+.partners{background:rgba(121,191,165,.2)}
+.partner-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.logos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0}
+.logo-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:.92rem}
+.logo-dot{width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0}
+.form-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px;box-shadow:0 12px 28px rgba(23,76,69,.08)}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
+.field input,.field select{width:100%;padding:12px 14px;border:2px solid var(--border);border-radius:10px;font:inherit;background:var(--bg);color:var(--ink)}
+.field input:focus,.field select:focus{border-color:var(--green);outline:none}
+.privacy-note{font-size:.85rem;color:var(--ink-soft);background:rgba(121,191,165,.18);padding:12px;border-radius:8px;margin-bottom:16px}
+#formMsg{margin-top:12px;font-weight:700;color:var(--green)}
+
+/* Footer */
+footer{background:var(--deep-dark);color:var(--bg);padding:64px 0 96px}
+footer .wrap{display:grid;grid-template-columns:1.3fr .9fr 1.3fr;gap:36px}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:.5em}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline;color:var(--gold)}
+footer h3{color:var(--gold);font-size:1.1rem}
+.help{background:rgba(232,184,93,.12);border:1px solid rgba(232,184,93,.35);border-radius:14px;padding:22px}
+
+/* Modal */
+dialog{border:0;border-radius:20px;padding:0;max-width:580px;width:calc(100% - 32px);color:#174C45;background:#F6F4EF;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(10,30,27,.75);backdrop-filter:blur(3px)}
+.mbody{padding:30px}
+.mbody ol{padding-left:1.3em}
+.mbody li{margin-bottom:.8em}
+.mhead{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:14px}
+.x{background:none;border:2px solid #174C45;border-radius:10px;font-size:1.3rem;width:44px;height:44px;cursor:pointer;color:#174C45;flex-shrink:0}
+.fab{display:none}
+
+/* Leitura Fácil */
+body.easy p,body.easy li{font-size:1.2rem;line-height:1.8}
+body.easy .more{display:none}
+body.easy .pcard li::marker{content:"✔ "}
+
+@media (max-width:900px){
+  .hero .wrap,.pcard,.rgrid,.partner-grid,footer .wrap{grid-template-columns:1fr}
+  .agenda-grid,.quotes{grid-template-columns:1fr}
+  .hero-badge{position:static;margin-top:16px;max-width:none}
+  .pcard-media{min-height:240px}
+}
+@media (max-width:767px){
+  section{padding:52px 0}
+  .grid2{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  #menuBtn{display:inline-flex}
+  nav ul{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;align-items:stretch;padding:14px 24px;border-bottom:1px solid var(--border);box-shadow:0 12px 24px rgba(0,0,0,.1)}
+  nav ul.open{display:flex}
+  header.nav .wrap{position:relative}
+  .hide-m{display:none}
+  .fab{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="a11y" role="region" aria-label="Barra de acessibilidade">
+ <div class="wrap">
+  <div class="grp">
+   <button id="aUp" type="button" aria-label="Aumentar fonte">A+ Fonte</button>
+   <button id="aDown" type="button" aria-label="Diminuir fonte">A- Fonte</button>
+   <button id="hcBtn" type="button" aria-pressed="false">Alto contraste</button>
+   <button id="easyBtn" type="button" aria-pressed="false">Leitura fácil</button>
+   <a href="https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/vlibras" target="_blank" rel="noopener">VLibras</a>
+  </div>
+  <a class="hide-m" href="#ajuda" data-modal>Precisa de ajuda agora? Canal de orientação</a>
+ </div>
+</div>
+
+<header class="nav">
+ <div class="wrap">
+  <a class="logo" href="#topo" aria-label="Cidadão Digital, início">
+   <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+    <path d="M19 2 4 8v10c0 9.2 6.4 15.5 15 18 8.6-2.5 15-8.8 15-18V8z" fill="#174C45"/>
+    <path d="M12.5 19l4.5 4.5 9-10" stroke="#E8B85D" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+   </svg>
+   <span class="logo-text">
+    <span class="logo-title">Cidadão Digital</span>
+    <span class="logo-sub">Programa Municipal de Inclusão e Segurança</span>
+   </span>
+  </a>
+  <button id="menuBtn" class="btn btn-o" type="button" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+  <nav aria-label="Navegação principal">
+   <ul id="menu">
+    <li><a href="#perfis">Para você</a></li>
+    <li><a href="#acoes">4 Ações</a></li>
+    <li><a href="#radar">Simulador</a></li>
+    <li><a href="#agenda">Agenda nos bairros</a></li>
+    <li><a href="#parceiros">Participar</a></li>
+    <li class="hide-m"><button class="btn btn-d" type="button" data-modal>Fui vítima de golpe</button></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+
+<main id="topo">
+ <section class="hero" id="sobre">
+  <div class="wrap">
+   <div>
+    <span class="eyebrow">Iniciativa Social · Acesso 100% Gratuito</span>
+    <h1>Conectados com conhecimento. <em>Protegidos com consciência.</em></h1>
+    <p class="lead">Levamos oficinas práticas, rodas de conversa e materiais gratuitos para escolas, centros comunitários e famílias de todos os bairros aprenderem a navegar com autonomia e segurança.</p>
+    <div class="cta">
+     <a class="btn btn-g" href="#perfis">Ver guias para minha idade</a>
+     <a class="btn btn-d" href="#radar">Testar simulador de golpes</a>
+    </div>
+    <div class="hero-trust">
+     <span>✔ Sem coleta de dados bancários</span>
+     <span>✔ Linguagem simples e acessível</span>
+     <span>✔ Nos bairros, escolas e CRAS</span>
+    </div>
+   </div>
+
+   <div class="hero-media">
+    <div class="hero-photo-frame">
+     <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=900&q=80" alt="Orientadora comunitária auxiliando moradora a configurar a segurança do celular durante oficina municipal">
+    </div>
+    <div class="hero-badge">
+     <strong>Atendimento presencial e gratuito</strong>
+     <span>Oficinas práticas conduzidas por educadores e voluntários capacitados nos bairros do município.</span>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section id="perfis">
+  <div class="wrap">
+   <span class="eyebrow">Conteúdo adaptado por faixa etária</span>
+   <h2>Para quem é o Cidadão Digital?</h2>
+   <p class="more">Cada fase da vida traz desafios diferentes na internet. Escolha seu perfil abaixo para acessar orientações práticas e cartilhas gratuitas:</p>
+   <div class="tabs" role="tablist" aria-label="Perfis da comunidade"></div>
+   <div id="pcard" class="pcard" role="tabpanel" aria-live="polite"></div>
+  </div>
+ </section>
+
+ <section class="sec-alt" id="acoes">
+  <div class="wrap">
+   <span class="eyebrow">Eixos de atuação no município</span>
+   <h2>As quatro ações principais</h2>
+   <p class="more">O projeto atua de forma contínua em escolas, centros comunitários, bibliotecas e espaços públicos.</p>
+   <div class="grid2">
+    <article class="act">
+     <div class="act-img">
+      <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80" alt="Pessoa verificando mensagem de alerta no smartphone com atenção">
+      <span class="act-pill">Ação 1 · Prevenção</span>
+     </div>
+     <div class="act-body">
+      <div class="act-meta">Cartazes, vídeos curtos e alertas comunitários</div>
+      <h3>Campanha Antigolpes</h3>
+      <p>Ensinamos a identificar sinais de alerta em mensagens de WhatsApp, SMS, perfis falsos, falsas centrais bancárias e ofertas enganosas antes de clicar ou fazer um Pix.</p>
+      <a href="#radar">Praticar no radar antigolpes →</a>
+     </div>
+    </article>
+
+    <article class="act">
+     <div class="act-img">
+      <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" alt="Estudantes e professor em atividade educativa em sala de aula">
+      <span class="act-pill">Ação 2 · Educação Básica</span>
+     </div>
+     <div class="act-body">
+      <div class="act-meta">Oficinas nas escolas e formação docente</div>
+      <h3>Escola Cibersegura</h3>
+      <p>Dinâmicas em grupo, jogos educativos e roteiros de aula sobre senhas fortes, autenticação em dois fatores, privacidade em jogos online e prevenção ao cyberbullying.</p>
+      <a href="#parceiros">Solicitar oficina na minha escola →</a>
+     </div>
+    </article>
+
+    <article class="act">
+     <div class="act-img">
+      <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=800&q=80" alt="Familiares conversando e aprendendo juntos usando tablet e celular">
+      <span class="act-pill">Ação 3 · Acolhimento</span>
+     </div>
+     <div class="act-body">
+      <div class="act-meta">Encontros nos CRAS, bibliotecas e associações</div>
+      <h3>Família Protegida</h3>
+      <p>Rodas de conversa com pais, responsáveis e pessoas idosas para configurar a privacidade do celular, bloquear contatos suspeitos e fortalecer o diálogo em casa.</p>
+      <a href="#agenda">Ver próximos encontros nos bairros →</a>
+     </div>
+    </article>
+
+    <article class="act gold">
+     <div class="act-img">
+      <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80" alt="Auditório comunitário com palestra educativa e participação de estudantes">
+      <span class="act-pill">Ação 4 · Mobilização Anual</span>
+     </div>
+     <div class="act-body">
+      <div class="act-meta">Palestras, desafios e mostra de projetos locais</div>
+      <h3>Semana Municipal de Segurança Digital</h3>
+      <p>Evento aberto à comunidade reunindo profissionais de tecnologia, educação, direito e proteção de dados, além de projetos desenvolvidos por estudantes da rede.</p>
+      <a href="#parceiros">Inscrever projeto ou participar →</a>
+     </div>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section class="radar" id="radar">
+  <div class="wrap">
+   <span class="eyebrow">Exercício prático em ambiente seguro</span>
+   <h2>Você saberia identificar uma mensagem falsa?</h2>
+   <p>Esta é uma simulação educativa — nenhum dado real é coletado. Toque nos trechos destacados para descobrir os sinais de golpe:</p>
+   <div class="rgrid">
+    <div>
+     <div class="phone">
+      <div class="phone-bar">
+       <span>Mensagens · SMS</span>
+       <span>Hoje, 14:22</span>
+      </div>
+      <div class="sms">
+       <small>Remetente: +55 (11) 98412-0091</small>
+       “<button class="clue" data-c="0">AVISO BANCO</button>: Sua conta sera bloqueada hoje por falta de recadastro.
+       <button class="clue" data-c="1">Acesse bit.ly/atualiza-agora</button> e
+       <button class="clue" data-c="2">evite multa de R$ 450,00.</button>”
+      </div>
+     </div>
+     <div class="explain" id="explain" aria-live="polite">Toque em um dos trechos sublinhados na tela do celular para analisar o sinal de alerta.</div>
+    </div>
+
+    <div>
+     <h3>Se você recebesse esse SMS, o que faria?</h3>
+     <p style="color:#cde0d9;margin-bottom:16px">Escolha a atitude mais segura:</p>
+     <div class="opts" id="opts">
+      <button type="button" data-a="no">1. Clicaria no link agora para evitar o bloqueio da conta</button>
+      <button type="button" data-a="ok">2. Ignoraria o link e ligaria no número oficial atrás do meu cartão</button>
+      <button type="button" data-a="no2">3. Responderia o SMS perguntando de qual agência estão falando</button>
+     </div>
+     <div id="fb" aria-live="polite">Selecione uma das três opções acima para ver a orientação do projeto.</div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section id="agenda">
+  <div class="wrap">
+   <span class="eyebrow">Atuação nos bairros · Ciclo 2026</span>
+   <h2>Próximas oficinas e encontros gratuitos</h2>
+   <p class="more">Não precisa inscrição prévia com documentos. Basta comparecer ao espaço comunitário mais próximo com seu celular:</p>
+   <div class="agenda-grid">
+    <article class="ev-card">
+     <div>
+      <span class="ev-date">Sábado · 09h30 às 11h30</span>
+      <h3>Oficina: Celular Seguro para Pessoas Idosas</h3>
+      <p class="ev-loc"><strong>Local:</strong> Biblioteca Pública Municipal — Sala Multiuso (Centro)</p>
+     </div>
+     <span class="ev-tag">Ação Família Protegida · Entrada livre</span>
+    </article>
+
+    <article class="ev-card">
+     <div>
+      <span class="ev-date">Quarta-feira · 19h00 às 20h30</span>
+      <h3>Roda de Conversa: Filhos Conectados e Limites</h3>
+      <p class="ev-loc"><strong>Local:</strong> Escola Básica Municipal — Auditório (Bairro Serra Alta)</p>
+     </div>
+     <span class="ev-tag">Ação Escola Cibersegura · Para pais e docentes</span>
+    </article>
+
+    <article class="ev-card">
+     <div>
+      <span class="ev-date">Sexta-feira · 14h00 às 16h00</span>
+      <h3>Plantão Tiradúvidas: Pix, Senhas e Privacidade</h3>
+      <p class="ev-loc"><strong>Local:</strong> Centro de Referência de Assistência Social (CRAS)</p>
+     </div>
+     <span class="ev-tag">Campanha Antigolpes · Atendimento individual</span>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec-alt" id="impacto">
+  <div class="wrap">
+   <span class="eyebrow">Transparência e acompanhamento</span>
+   <h2>Indicadores de alcance e aprendizagem</h2>
+   <p class="more">Acompanhamos os resultados por meio de questionários anônimos aplicados antes e depois das oficinas:</p>
+   <div class="stats">
+    <div class="stat"><b data-n="3400" data-pre="+">0</b><span>Moradores atendidos nas oficinas</span></div>
+    <div class="stat"><b data-n="22">0</b><span>Escolas e centros comunitários</span></div>
+    <div class="stat"><b data-n="64" data-suf="+">0</b><span>Encontros realizados nos bairros</span></div>
+    <div class="stat"><b data-n="87" data-suf="%">0</b><span>Ativaram 2FA após as oficinas</span></div>
+   </div>
+
+   <div class="quotes">
+    <article class="qcard">
+     <p>“Eu tinha medo de mexer nas configurações do WhatsApp e acabar estragando o celular. Na oficina da biblioteca aprendi a ativar a confirmação em duas etapas em dez minutos.”</p>
+     <div class="qauthor">
+      <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80" alt="Retrato de Dona Terezinha">
+      <div>
+       <strong>Dona Terezinha, 68 anos</strong>
+       <span>Participante da oficina Família Protegida</span>
+      </div>
+     </div>
+    </article>
+
+    <article class="qcard">
+     <p>“Os alunos trouxeram exemplos reais de golpes que recebem em jogos e redes sociais. O material ajudou a abrir um diálogo sem julgamentos na sala de aula.”</p>
+     <div class="qauthor">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Retrato do Professor Marcos">
+      <div>
+       <strong>Prof. Marcos Vinícius</strong>
+       <span>Educador da Rede Municipal</span>
+      </div>
+     </div>
+    </article>
+
+    <article class="qcard">
+     <p>“Como voluntário da área de TI, ver uma senhora identificar sozinha um link falso no simulador mostra o quanto a prevenção transforma a rotina das famílias.”</p>
+     <div class="qauthor">
+      <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=150&q=80" alt="Retrato da voluntária Camila">
+      <div>
+       <strong>Camila Ribeiro</strong>
+       <span>Multiplicadora voluntária</span>
+      </div>
+     </div>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section class="partners" id="parceiros">
+  <div class="wrap">
+   <div class="partner-grid">
+    <div>
+     <span class="eyebrow">Rede colaborativa</span>
+     <h2>A segurança digital é uma responsabilidade compartilhada.</h2>
+     <p>O Cidadão Digital é construído em parceria com instituições locais, educadores e voluntários, sem fins lucrativos e sem promoção de marcas comerciais.</p>
+     <div class="logos">
+      <div class="logo-box"><span class="logo-dot"></span>Secretaria de Educação</div>
+      <div class="logo-box"><span class="logo-dot"></span>Assistência Social (CRAS)</div>
+      <div class="logo-box"><span class="logo-dot"></span>Escolas e Ensino Técnico</div>
+      <div class="logo-box"><span class="logo-dot"></span>Bibliotecas Públicas</div>
+      <div class="logo-box"><span class="logo-dot"></span>Associações de Bairro</div>
+      <div class="logo-box"><span class="logo-dot"></span>Voluntários de Tecnologia</div>
+     </div>
+     <p style="font-size:.94rem;color:var(--ink-soft)"><strong>Compromisso ético:</strong> Todas as atividades são gratuitas, neutras e seguem rigorosamente a Lei Geral de Proteção de Dados (LGPD).</p>
+    </div>
+
+    <div class="form-box" id="contato">
+     <h3>Leve o projeto para seu bairro ou seja voluntário</h3>
+     <p style="font-size:.94rem;color:var(--ink-soft);margin-bottom:18px">Preencha os dados mínimos abaixo para nossa equipe de coordenação entrar em contato:</p>
+     <form id="joinForm">
+      <div class="field">
+       <label for="fNome">Seu nome completo</label>
+       <input id="fNome" type="text" required placeholder="Ex.: Ana Paula Silva">
+      </div>
+      <div class="field">
+       <label for="fTipo">Como deseja participar?</label>
+       <select id="fTipo">
+        <option>Solicitar oficina na minha escola ou associação</option>
+        <option>Quero atuar como voluntário / multiplicador</option>
+        <option>Receber cartilhas impressas para minha comunidade</option>
+       </select>
+      </div>
+      <div class="field">
+       <label for="fBairro">Bairro ou instituição</label>
+       <input id="fBairro" type="text" required placeholder="Ex.: Escola Municipal / Bairro Centro">
+      </div>
+      <div class="field">
+       <label for="fContato">Telefone (WhatsApp) ou e-mail</label>
+       <input id="fContato" type="text" required placeholder="Ex.: (47) 99999-0000">
+      </div>
+      <div class="privacy-note">
+       <strong>Proteção de dados:</strong> Nunca solicitamos CPF, senhas, códigos SMS ou dados bancários neste formulário.
+      </div>
+      <button class="btn btn-g" style="width:100%" type="submit">Enviar interesse de participação</button>
+      <div id="formMsg" role="status" aria-live="polite"></div>
+     </form>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div>
+   <div class="logo" style="margin-bottom:14px">
+    <svg width="32" height="32" viewBox="0 0 38 38" aria-hidden="true">
+     <path d="M19 2 4 8v10c0 9.2 6.4 15.5 15 18 8.6-2.5 15-8.8 15-18V8z" fill="#268C72"/>
+     <path d="M12.5 19l4.5 4.5 9-10" stroke="#E8B85D" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span style="font:800 1.2rem 'Plus Jakarta Sans',sans-serif;color:#F6F4EF">Cidadão Digital</span>
+   </div>
+   <p style="color:#cde0d9;font-size:.95rem">Projeto social municipal de educação, cidadania e conscientização em segurança da informação. Conectados com conhecimento, protegidos com consciência.</p>
+  </div>
+  <div>
+   <h3>Navegação e Princípios</h3>
+   <ul>
+    <li><a href="#perfis">Guias por faixa etária</a></li>
+    <li><a href="#acoes">As 4 ações do programa</a></li>
+    <li><a href="#radar">Simulador educativo</a></li>
+    <li><a href="#agenda">Agenda nos bairros</a></li>
+    <li><a href="#parceiros">Termo de parceria e LGPD</a></li>
+   </ul>
+  </div>
+  <div class="help" id="ajuda">
+   <h3>Canais Oficiais de Ajuda e Denúncia</h3>
+   <p style="font-size:.94rem;margin-bottom:10px">Caiu em um golpe? Não tenha vergonha. Procure imediatamente os órgãos oficiais:</p>
+   <ul style="font-size:.94rem">
+    <li><strong>Polícia Civil:</strong> Delegacia Virtual (Boletim de Ocorrência)</li>
+    <li><strong>Emergência:</strong> Ligue 190 (Polícia Militar)</li>
+    <li><strong>Direitos do Consumidor:</strong> Procon Municipal</li>
+    <li><strong>Contas e Chaves Pix:</strong> Banco Central (Sistema Registrato)</li>
+   </ul>
+  </div>
+ </div>
+</footer>
+
+<button class="btn btn-d fab" type="button" data-modal>! Fui vítima de golpe · Passo a passo</button>
+
+<dialog id="modal" aria-labelledby="mt">
+ <div class="mbody">
+  <div class="mhead">
+   <h2 id="mt" style="margin:0">O que fazer nos primeiros 30 minutos</h2>
+   <button class="x" type="button" id="close" aria-label="Fechar janela">×</button>
+  </div>
+  <p style="font-size:.95rem;color:var(--ink-soft)">Mantenha a calma e siga estas etapas na ordem abaixo:</p>
+  <ol>
+   <li><strong>Ligue para o seu banco</strong> usando apenas o telefone impresso atrás do seu cartão ou o aplicativo oficial e peça o bloqueio preventivo.</li>
+   <li><strong>Solicite a devolução do Pix (MED):</strong> Peça ao banco a abertura do Mecanismo Especial de Devolução imediatamente.</li>
+   <li><strong>Troque suas senhas</strong> de e-mail, banco e redes sociais em outro aparelho seguro e ative a verificação em duas etapas (2FA).</li>
+   <li><strong>Guarde todas as provas:</strong> Tire prints das conversas, anote números de telefone, links e comprovantes de transferência.</li>
+   <li><strong>Registre o Boletim de Ocorrência</strong> na Delegacia Virtual da Polícia Civil do seu estado.</li>
+  </ol>
+  <p style="font-size:.88rem;background:rgba(121,191,165,.22);padding:12px;border-radius:8px;margin-bottom:0"><strong>Aviso importante:</strong> O Cidadão Digital é um projeto educativo e não realiza investigações nem solicita senhas ou valores para recuperar contas.</p>
+ </div>
+</dialog>
+
+<script>
+(function(){
+ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+ var body=document.body,fs=100;
+ $('#aUp').onclick=function(){fs=Math.min(150,fs+10);document.documentElement.style.setProperty('--fs',fs+'%')};
+ $('#aDown').onclick=function(){fs=Math.max(80,fs-10);document.documentElement.style.setProperty('--fs',fs+'%')};
+ function tog(id,cls){var b=$(id);b.onclick=function(){var on=body.classList.toggle(cls);b.setAttribute('aria-pressed',on)}}
+ tog('#hcBtn','hc');tog('#easyBtn','easy');
+
+ var mb=$('#menuBtn'),menu=$('#menu');
+ mb.onclick=function(){var o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+ $$('#menu a').forEach(function(a){a.onclick=function(){menu.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
+
+ var m=$('#modal');
+ $$('[data-modal]').forEach(function(b){b.onclick=function(e){e.preventDefault();m.showModal()}});
+ $('#close').onclick=function(){m.close()};
+ m.onclick=function(e){if(e.target===m)m.close()};
+
+ var P=[
+  {
+   tab:'Crianças e jovens',
+   tag:'Faixa etária: 8 a 17 anos',
+   title:'Segurança em jogos, redes sociais e convivência online',
+   items:[
+    'Como identificar perfis falsos e pedidos suspeitos em jogos e chats.',
+    'O que fazer diante de cyberbullying, exposição de fotos ou chantagem.',
+    'Como criar senhas fortes sem compartilhar com colegas.'
+   ],
+   b1:'Baixar guia ilustrado (PDF)',
+   b2:'Ver oficinas nas escolas',
+   img:'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80',
+   cap:'Jovens aprendendo boas práticas de privacidade e respeito digital em oficina escolar.'
+  },
+  {
+   tab:'Pais e responsáveis',
+   tag:'Apoio familiar e mediação',
+   title:'Como orientar crianças e adolescentes sem conflitos',
+   items:[
+    'Diálogo aberto sobre riscos, limites de tempo de tela e privacidade.',
+    'Passo a passo para configurar controles parentais no celular e aplicativos.',
+    'Sinais de alerta para perceber quando seu filho precisa de ajuda online.'
+   ],
+   b1:'Baixar guia da família (PDF)',
+   b2:'Ver encontros nos bairros',
+   img:'https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=800&q=80',
+   cap:'Pais e educadores trocando experiências sobre mediação digital em família.'
+  },
+  {
+   tab:'Adultos',
+   tag:'Dia a dia e trabalho',
+   title:'Proteção contra golpes de Pix, boletos e roubo de contas',
+   items:[
+    'Como conferir links suspeitos, falsas promoções e clones de WhatsApp.',
+    'Ativação da verificação em duas etapas (2FA) em bancos e redes sociais.',
+    'Cuidados com vazamento de dados pessoais e senhas repetidas.'
+   ],
+   b1:'Baixar checklist de segurança',
+   b2:'Testar simulador de golpes',
+   img:'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80',
+   cap:'Trabalhadores conferindo boas práticas para transações digitais e compras seguras.'
+  },
+  {
+   tab:'Pessoas idosas',
+   tag:'Autonomia e tranquilidade · Letra ampliada',
+   title:'Como identificar falsas centrais bancárias e golpes no WhatsApp',
+   items:[
+    'Nenhum banco liga pedindo senha, transferência de teste ou instalação de aplicativo.',
+    'Como confirmar se um pedido de dinheiro no WhatsApp realmente veio de um familiar.',
+    'Passo a passo ilustrado para bloquear chamadas desconhecidas e proteger o aparelho.'
+   ],
+   b1:'Baixar cartilha em letra grande (PDF)',
+   b2:'Agendar oficina no bairro',
+   img:'https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?auto=format&fit=crop&w=800&q=80',
+   cap:'Atendimento acolhedor e passo a passo para pessoas idosas navegarem com independência.'
+  },
+  {
+   tab:'Educadores',
+   tag:'Escolas e projetos sociais',
+   title:'Recursos pedagógicos para trabalhar cidadania digital em sala',
+   items:[
+    'Planos de aula prontos alinhados à BNCC sobre pensamento crítico e desinformação.',
+    'Protocolos de acolhimento escolar para situações de cyberbullying.',
+    'Como agendar uma equipe do Cidadão Digital para capacitar docentes e alunos.'
+   ],
+   b1:'Baixar caderno do educador',
+   b2:'Solicitar oficina na escola',
+   img:'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80',
+   cap:'Formação continuada de professores e multiplicadores da rede municipal.'
+  }
+ ];
+
+ var tabs=$('.tabs'),card=$('#pcard');
+ function show(i){
+  $$('button',tabs).forEach(function(b,j){b.setAttribute('aria-selected',i===j)});
+  var p=P[i];
+  card.innerHTML=
+   '<div class="pcard-body">'+
+    '<span class="pcard-tag">'+p.tag+'</span>'+
+    '<h3>'+p.title+'</h3>'+
+    '<ul>'+p.items.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'+
+    '<div class="row">'+
+     '<a class="btn btn-g" href="#contato">'+p.b1+'</a>'+
+     '<a class="btn btn-o" href="#agenda">'+p.b2+'</a>'+
+    '</div>'+
+   '</div>'+
+   '<div class="pcard-media">'+
+    '<img src="'+p.img+'" alt="'+p.cap+'">'+
+    '<div class="pcard-caption">'+p.cap+'</div>'+
+   '</div>';
+  card.style.animation='none';card.offsetHeight;card.style.animation='';
+ }
+ P.forEach(function(p,i){
+  var b=document.createElement('button');
+  b.type='button';
+  b.setAttribute('role','tab');
+  b.textContent=p.tab;
+  b.onclick=function(){show(i)};
+  tabs.appendChild(b);
+ });
+ show(3);
+
+ var C=[
+  'Bancos reais não enviam ameaças de bloqueio por SMS vindas de números comuns de celular, nem escrevem mensagens sem seu nome.',
+  'Links encurtados (como bit.ly) escondem o endereço verdadeiro do site. Esse é o sinal clássico de phishing para roubar sua senha.',
+  'Ameaça de multa imediata serve para gerar medo e pressa, fazendo você agir antes de confirmar a informação com sua família ou banco.'
+ ];
+ $$('.clue').forEach(function(b){b.onclick=function(){
+  $$('.clue').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');
+  $('#explain').textContent=C[b.dataset.c];
+ }});
+
+ var F={
+  ok:'Excelente escolha! Ligar para o número oficial impresso atrás do seu cartão ou abrir o aplicativo oficial do banco é a forma mais segura de verificar. Nunca use o telefone ou link enviado na mensagem.',
+  no:'Atenção: clicar no link leva a uma página falsa que imita o banco para capturar sua senha. Se isso acontecer, clique em “Fui vítima de golpe” no topo da página.',
+  no2:'Cuidado: responder ao SMS confirma para os golpistas que seu número está ativo e abre espaço para ligações de falsas centrais de atendimento.'
+ };
+ $$('#opts button').forEach(function(b){b.onclick=function(){
+  $$('#opts button').forEach(function(x){x.classList.remove('ok','no')});
+  b.classList.add(b.dataset.a==='ok'?'ok':'no');
+  $('#fb').textContent=F[b.dataset.a];
+ }});
+
+ $('#joinForm').onsubmit=function(e){
+  e.preventDefault();
+  var nome=$('#fNome').value.trim();
+  $('#formMsg').textContent='Obrigado, '+nome+'! Registramos seu interesse. A coordenação do Cidadão Digital entrará em contato em breve.';
+  this.reset();
+ };
+
+ var done=false;
+ function count(){
+  if(done)return;done=true;
+  $$('[data-n]').forEach(function(el){
+   var n=+el.dataset.n,pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=null;
+   if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=pre+n.toLocaleString('pt-BR')+suf;return}
+   (function s(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1400);el.textContent=pre+Math.round(n*k).toLocaleString('pt-BR')+suf;if(k<1)requestAnimationFrame(s)})(performance.now());
+  });
+ }
+ if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){count();o.disconnect()}}).observe($('#impacto'))}else count();
+})();
+</script>
+</body>
+</html>
